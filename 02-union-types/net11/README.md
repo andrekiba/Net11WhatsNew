@@ -18,7 +18,7 @@ The switch covers both cases without a fallback.
 
 [Before project](../net10/UnionTypesBefore.csproj) uses .NET 10 / C# 14;
 [after project](UnionTypesAfter.csproj) uses .NET 11 / C# 15, without additional
-preview flags on RC2.
+preview flags.
 
 ## Run
 
@@ -42,7 +42,7 @@ Sold out: RUNTIME
 2. Show the case types no longer inherit from the result.
 3. In `net11\Program.cs`, temporarily remove the entire `SoldOut` switch arm.
 4. Run `dotnet build .\02-union-types\net11 --no-restore` from the root:
-   RC2 reports **CS8509**, a non-exhaustive switch warning.
+   the compiler reports **CS8509**, a non-exhaustive switch warning.
 5. Undo that edit in the editor, then rebuild before running again.
 
 `scripts\verify.ps1` performs this experiment on a temporary copy and promotes

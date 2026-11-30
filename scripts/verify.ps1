@@ -56,15 +56,20 @@ $examples = @(
 
 Push-Location $root
 try {
+    # global.json uses rollForward=latestPatch: accept any SDK patch in the pinned feature band (11.0.1xx).
     $sdk = (Get-Content -LiteralPath '.\global.json' -Raw | ConvertFrom-Json).sdk.version
+    $band = "$([regex]::Escape($sdk.Substring(0, $sdk.Length - 2)))\d\d"
     $installed = (Invoke-Dotnet -Arguments @('--list-sdks')).Text
-    if ($installed -notmatch "(?m)^$([regex]::Escape($sdk)) ") {
-        throw "Required SDK $sdk is missing. See README.md."
+    if ($installed -notmatch "(?m)^$band ") {
+        throw "Required SDK $sdk (or a later patch in the same feature band) is missing. See README.md."
     }
-    Assert-Equal (Invoke-Dotnet -Arguments @('--version')).Text $sdk 'SDK selection'
+    $selected = (Invoke-Dotnet -Arguments @('--version')).Text
+    if ($selected -notmatch "^$band$") {
+        throw "SDK selection: expected $sdk or a later patch in the same feature band, got $selected."
+    }
 
     $runtimes = (Invoke-Dotnet -Arguments @('--list-runtimes')).Text
-    foreach ($version in @('10\.0\.\d+', '11\.0\.0-rc\.2\.26504\.105')) {
+    foreach ($version in @('10\.0\.\d+', '11\.0\.\d+')) {
         if ($runtimes -notmatch "(?m)^Microsoft\.NETCore\.App $version ") {
             throw "Required runtime $version is missing. See README.md."
         }

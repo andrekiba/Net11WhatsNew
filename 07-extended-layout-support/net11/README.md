@@ -18,7 +18,7 @@ it. The application no longer assigns each field an offset.
 
 [Before project](../net10/ExtendedLayoutBefore.csproj) uses .NET 10 / C# 14;
 [after project](ExtendedLayoutAfter.csproj) uses .NET 11 / C# 15. This minimal
-case works on RC2 without additional preview flags, unsafe blocks, or a native
+case works on .NET 11 without additional preview flags, unsafe blocks, or a native
 library.
 
 ```mermaid

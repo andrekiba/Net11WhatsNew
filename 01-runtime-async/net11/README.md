@@ -19,7 +19,7 @@ The difference is in the project files:
 - [After](RuntimeAsyncAfter.csproj): `net11.0`, C# 15,
   `<Features>$(Features);runtime-async=on</Features>` opts in.
 
-`EnablePreviewFeatures` is not required for Runtime Async on this net11 RC2
+`EnablePreviewFeatures` is not required for Runtime Async in a `net11.0`
 project. The opt-in does not need to be applied to the other examples.
 
 ## Run
@@ -61,7 +61,7 @@ Exact frames depend on JIT/build/platform and must not be treated as a fixed
 
 Do not substitute `Exception.StackTrace`: exception traces already receive
 cleanup in the traditional model. This example measures no allocation or
-throughput improvement. Runtime Async is still a preview in this RC2 baseline.
+throughput improvement. In .NET 11, Runtime Async is still opt-in per project.
 
 Source: [Runtime Async and cleaner live stacks](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async).
 

@@ -6,8 +6,8 @@ side by side, then inspect the project files only when configuration matters.
 
 ## Prepare before presenting
 
-1. Check `dotnet --version` reports `11.0.100-rc.2.26504.105`.
-   Check `dotnet --list-runtimes` includes stable .NET 10 and the RC2 runtime.
+1. Check `dotnet --version` reports `11.0.100` (or a later `11.0.1xx` patch).
+   Check `dotnet --list-runtimes` includes stable .NET 10 and .NET 11 runtimes.
 2. Run `pwsh -NoProfile -File .\scripts\verify.ps1`.
    It builds all projects, checks results, and runs the diagnostic experiments
    on temporary copies without changing your working files.
@@ -20,8 +20,9 @@ side by side, then inspect the project files only when configuration matters.
 
 Explain the baseline: one pinned .NET 11 SDK compiles both sets. The before
 projects target .NET 10 with C# 14; the after projects target .NET 11 with C# 15.
-The SDK/runtime is a release candidate. The selected language features are
-available as C# 15 in RC2, while Runtime Async is still an opt-in preview.
+The SDK/runtime is the stable .NET 11 release. The selected language features
+are standard C# 15 (the default for `net11.0`), while Runtime Async is enabled
+per project with an opt-in switch.
 
 ## 01 - Runtime Async: same source, different execution machinery
 
