@@ -105,19 +105,27 @@ dotnet run --project .\04-collection-expression-arguments\net11 --configuration 
 Point to capacity 8, two unique speakers, and the successful lowercase lookup.
 The behavior is preserved, including case-insensitive comparison.
 
-## 05 - Extension indexers: a better call site, the same algorithm
+## 05 - Extension members: C# 14 blocks, C# 15 indexers
 
-Open the [session sequence pair](../05-extension-indexers/net11/README.md).
-Point to the `IEnumerable<string>` receiver, compare `SessionAt(1)` with `[1]`,
-and show the extension block's named receiver.
+Open the [session sequence pair](../05-extension-members/net11/README.md).
+Start in the before project as a C# 14 recap: the type block adds the static
+`IEnumerable<string>.FromAgenda` and the `+` operator, the instance block with
+the named receiver `sessions` adds the `IsEmpty` property. Then show the one
+thing C# 14 could not do: the indexer is still a method, `SessionAt(1)`.
+Switch to the after project and compare `SessionAt(1)` with `[1]`.
 
 ```powershell
-dotnet run --project .\05-extension-indexers\net10 --configuration Debug --no-build --no-restore
-dotnet run --project .\05-extension-indexers\net11 --configuration Debug --no-build --no-restore
+dotnet run --project .\05-extension-members\net10 --configuration Debug --no-build --no-restore
+dotnet run --project .\05-extension-members\net11 --configuration Debug --no-build --no-restore
 ```
 
-Both print `Second session: Union types`. The helper still calls `ElementAt`;
-indexer syntax does not make enumeration constant-time.
+Both print the four-session agenda, `Empty agenda: False`, and
+`Second session: Union types`. The helper still calls `ElementAt`; indexer
+syntax does not make enumeration constant-time.
+
+If asked why there is no `sessions + "Q&A"`: extension operators never beat
+built-in ones, and `object + string` concatenation would turn the result into a
+`string`.
 
 ## 06 - Labeled jumps: say which loop you mean
 

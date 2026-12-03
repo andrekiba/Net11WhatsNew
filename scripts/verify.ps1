@@ -44,8 +44,8 @@ $examples = @(
         Expected = @('Submissions: Ada, ADA, Grace', 'Reserved capacity: 8', 'Unique speakers: 2', "Contains 'grace': True")
     },
     @{
-        Folder = '05-extension-indexers'
-        Expected = @('Second session: Union types')
+        Folder = '05-extension-members'
+        Expected = @('Agenda: Runtime Async, Union types, Closed hierarchies, Extension members', 'Empty agenda: False', 'Second session: Union types')
     },
     @{
         Folder = '06-labeled-break-continue'

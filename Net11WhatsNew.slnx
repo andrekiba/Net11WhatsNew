@@ -27,12 +27,12 @@
   <Folder Name="/04-collection-expression-arguments/net11/">
     <Project Path="04-collection-expression-arguments/net11/CollectionArgumentsAfter.csproj" />
   </Folder>
-  <Folder Name="/05-extension-indexers/" />
-  <Folder Name="/05-extension-indexers/net10/">
-    <Project Path="05-extension-indexers/net10/ExtensionIndexersBefore.csproj" />
+  <Folder Name="/05-extension-members/" />
+  <Folder Name="/05-extension-members/net10/">
+    <Project Path="05-extension-members/net10/ExtensionMembersBefore.csproj" />
   </Folder>
-  <Folder Name="/05-extension-indexers/net11/">
-    <Project Path="05-extension-indexers/net11/ExtensionIndexersAfter.csproj" />
+  <Folder Name="/05-extension-members/net11/">
+    <Project Path="05-extension-members/net11/ExtensionMembersAfter.csproj" />
   </Folder>
   <Folder Name="/06-labeled-break-continue/" />
   <Folder Name="/06-labeled-break-continue/net10/">

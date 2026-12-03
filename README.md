@@ -42,7 +42,7 @@ No blanket `LangVersion=preview` is necessary.
 | 02 | C# 15 | [Union types](02-union-types/net11/README.md) |
 | 03 | C# 15 | [Closed class hierarchies](03-closed-class-hierarchies/net11/README.md) |
 | 04 | C# 15 | [Collection expression arguments](04-collection-expression-arguments/net11/README.md) |
-| 05 | C# 15 | [Extension indexers](05-extension-indexers/net11/README.md) |
+| 05 | C# 14 + C# 15 | [Extension members, now with indexers](05-extension-members/net11/README.md) |
 | 06 | C# 15 | [Labeled break and continue](06-labeled-break-continue/net11/README.md) |
 | 07 | Compiler/runtime interop | [Extended layout support](07-extended-layout-support/net11/README.md) |
 
