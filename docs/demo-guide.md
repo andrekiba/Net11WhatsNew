@@ -11,12 +11,13 @@ side by side, then inspect the project files only when configuration matters.
 2. Run `pwsh -NoProfile -File .\scripts\verify.ps1`.
    It builds all projects, checks results, and runs the diagnostic experiments
    on temporary copies without changing your working files.
-3. Open [the index](../README.md) and the seven walkthroughs. Preview the two
+3. Open [the index](../README.md) and the nine walkthroughs. Preview the two
    Mermaid diagrams in a Markdown viewer that supports them.
 4. Set a readable terminal/editor font. Use the CLI if the editor's language
    service cannot understand C# 15 yet.
 5. Keep Debug artifacts ready; the commands below intentionally skip restore
-   and build. The programs require no network or external services.
+   and build. The programs require no network or external services; demos 08
+   and 09 only use a loopback port.
 
 Explain the baseline: one pinned .NET 11 SDK compiles both sets. The before
 projects target .NET 10 with C# 14; the after projects target .NET 11 with C# 15.
@@ -156,11 +157,43 @@ Both interpret `0x41200000` as `10.0`; reflection distinguishes ExplicitLayout
 from ExtendedLayout. No native library is needed for this illustration, but
 production ABI matching still requires platform-specific verification.
 
+## 08 - Unions in Minimal APIs: the body's shape picks the case
+
+Open the [booking request pair](../08-minimal-api-union-types/net11/README.md).
+Say that the API is hosted on a loopback port and called in-process. Compare
+the abstract base with `[JsonDerivedType]` and the union with
+`[JsonUnion(...)]`, then the request bodies: `$type` disappears.
+
+```powershell
+dotnet run --project .\08-minimal-api-union-types\net10 --configuration Debug --no-build --no-restore
+dotnet run --project .\08-minimal-api-union-types\net11 --configuration Debug --no-build --no-restore
+```
+
+Both reserve seat 12 and waitlist the Front zone. For the third body, before
+answers 500 (missing discriminator), after answers 400 (no matching case).
+Mention that `union(int, string)` would be ambiguous with web JSON defaults.
+
+## 09 - Async validation in Minimal APIs: rules leave the handler
+
+Open the [talk proposal pair](../09-minimal-api-async-validation/net11/README.md).
+Compare the before handler, which awaits the registry and builds a
+`ValidationProblem`, with the after handler, which only returns `Accepted`.
+Then show `[RegisteredSpeaker]` and its `IsValidAsync`.
+
+```powershell
+dotnet run --project .\09-minimal-api-async-validation\net10 --configuration Debug --no-build --no-restore
+dotnet run --project .\09-minimal-api-async-validation\net11 --configuration Debug --no-build --no-restore
+```
+
+The first two lines match. On the last line, before reports only the missing
+title; after reports the title and the unknown speaker in one response.
+
 ## Finish and restore the working state
 
 The through-line is clearer intent: runtime-managed async execution, explicit
 domain alternatives, concise construction, better extension syntax, direct
-loop control, and explicit interop layout intent.
+loop control, explicit interop layout intent, and web APIs whose contracts and
+rules are declared on the types instead of coded in the handler.
 
 Ensure both manual switch-arm edits have been undone, then run:
 

@@ -48,4 +48,18 @@
   <Folder Name="/07-extended-layout-support/net11/">
     <Project Path="07-extended-layout-support/net11/ExtendedLayoutAfter.csproj" />
   </Folder>
+  <Folder Name="/08-minimal-api-union-types/" />
+  <Folder Name="/08-minimal-api-union-types/net10/">
+    <Project Path="08-minimal-api-union-types/net10/MinimalApiUnionsBefore.csproj" />
+  </Folder>
+  <Folder Name="/08-minimal-api-union-types/net11/">
+    <Project Path="08-minimal-api-union-types/net11/MinimalApiUnionsAfter.csproj" />
+  </Folder>
+  <Folder Name="/09-minimal-api-async-validation/" />
+  <Folder Name="/09-minimal-api-async-validation/net10/">
+    <Project Path="09-minimal-api-async-validation/net10/AsyncValidationBefore.csproj" />
+  </Folder>
+  <Folder Name="/09-minimal-api-async-validation/net11/">
+    <Project Path="09-minimal-api-async-validation/net11/AsyncValidationAfter.csproj" />
+  </Folder>
 </Solution>

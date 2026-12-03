@@ -1,16 +1,18 @@
 # What's new in .NET 11 and C# 15
 
-Seven independent **before/after console demos** for a meetup. Start with Runtime
-Async, then explore C# 15. Each example contains `net10` (before) and `net11`
-(after), with matching inputs and comparable results. No ASP.NET Core examples,
-external services, or third-party packages are needed.
+Nine independent **before/after console demos** for a meetup. Start with Runtime
+Async, explore C# 15, then see two C# 15/.NET 11 features in ASP.NET Core
+Minimal APIs. Each example contains `net10` (before) and `net11` (after), with
+matching inputs and comparable results. No external services or third-party
+packages are needed: the two ASP.NET Core demos host their API on a loopback
+port and call it from the same process.
 
 ## Prerequisites
 
 - **.NET 11 SDK `11.0.100`** (released 10 November 2026) and the
   **.NET 11 runtime `11.0.x`**.
-- A stable **.NET 10 runtime** (`10.0.x`) to run the before projects.
-  Installing the .NET 10 SDK also supplies that runtime.
+- A stable **.NET 10 runtime** and **ASP.NET Core 10 runtime** (`10.0.x`) to
+  run the before projects. Installing the .NET 10 SDK also supplies both.
 - **PowerShell 7+** for `scripts\verify.ps1`. An editor with C# 15 support is
   helpful, but the CLI is sufficient.
 
@@ -45,6 +47,8 @@ No blanket `LangVersion=preview` is necessary.
 | 05 | C# 14 + C# 15 | [Extension members, now with indexers](05-extension-members/net11/README.md) |
 | 06 | C# 15 | [Labeled break and continue](06-labeled-break-continue/net11/README.md) |
 | 07 | Compiler/runtime interop | [Extended layout support](07-extended-layout-support/net11/README.md) |
+| 08 | ASP.NET Core | [Union types in Minimal APIs](08-minimal-api-union-types/net11/README.md) |
+| 09 | ASP.NET Core | [Async validation in Minimal APIs](09-minimal-api-async-validation/net11/README.md) |
 
 Use the [presenter's guide](docs/demo-guide.md) for the full live-demo sequence.
 
@@ -73,7 +77,8 @@ for the first run. Keep Debug for the Runtime Async stack comparison.
     README.md            Explanation, commands, output, limitations
 ```
 
-The other six examples follow the same layout. Compare the two `Program.cs`
+The other eight examples follow the same layout; 08 and 09 use the
+`Microsoft.NET.Sdk.Web` SDK. Compare the two `Program.cs`
 files and their project files side by side. Feature-specific configuration stays
 in the project that needs it; there is no shared demo framework hiding the code.
 
@@ -84,14 +89,15 @@ pwsh -NoProfile -File .\scripts\verify.ps1
 ```
 
 The script checks SDK/runtime prerequisites, builds the solution in Debug with
-warnings treated as errors, and runs all fourteen projects. It checks actual
+warnings treated as errors, and runs all eighteen projects. It checks actual
 expected outputs, the Runtime Async stack structure, and layout metadata.
 It also removes a switch arm in **temporary copies** of the union and closed
 examples, confirms diagnostic `CS8509`, and deletes those copies. Your source
 files are not modified.
 
 Build/restore once before presenting. There are no external package references
-or network calls in the programs. The documented `--no-build --no-restore` runs
+or external network calls in the programs; demos 08 and 09 only listen on and
+call `127.0.0.1` with a free port. The documented `--no-build --no-restore` runs
 use the prepared local artifacts without contacting services. Initial restore
 can still need access to configured NuGet feeds if targeting packs are missing.
 
@@ -100,7 +106,7 @@ can still need access to configured NuGet feeds if targeting packs are missing.
 | Symptom | Action |
 | --- | --- |
 | SDK not found / incompatible SDK | Install the .NET 11 SDK `11.0.100` or a later `11.0.1xx` patch; check `dotnet --list-sdks` and the `dotnet` executable on your PATH. |
-| Runtime missing when running `net10` | Install a stable .NET 10 runtime; do not roll the example forward to .NET 11. |
+| Runtime missing when running `net10` | Install a stable .NET 10 runtime (and the ASP.NET Core 10 runtime for demos 08 and 09); do not roll the example forward to .NET 11. |
 | Editor marks new syntax as invalid, CLI builds succeed | Update the editor/C# tooling to a version that supports C# 15 (for example Visual Studio 18.12 or later), or use the CLI during the demo. |
 | Runtime Async stack looks different | Use Debug and the unchanged project files; compare application methods and builder infrastructure, not exact frame counts or line numbers. |
 | Verification reports `CS8509` in your source | Restore the switch arm removed during the manual experiment before continuing. |

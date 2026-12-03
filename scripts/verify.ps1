@@ -51,7 +51,29 @@ $examples = @(
         Folder = '06-labeled-break-continue'
         Expected = @('Room 1: Welcome', 'Room 1: skip remaining slots', 'Room 2: C# 15', 'Meetup ended: stop all rooms', 'Schedule scan complete.')
     },
-    @{ Folder = '07-extended-layout-support' }
+    @{ Folder = '07-extended-layout-support' },
+    @{
+        Folder = '08-minimal-api-union-types'
+        Expected10 = @(
+            'POST {"$type":"seat","seat":12} -> 200 Reserved seat 12',
+            'POST {"$type":"zone","zone":"Front"} -> 200 Waitlisted for Front',
+            'POST {"room":"A"} -> 500')
+        Expected11 = @(
+            'POST {"seat":12} -> 200 Reserved seat 12',
+            'POST {"zone":"Front"} -> 200 Waitlisted for Front',
+            'POST {"room":"A"} -> 400')
+    },
+    @{
+        Folder = '09-minimal-api-async-validation'
+        Expected10 = @(
+            '"Runtime Async" by Ada -> 200 Accepted',
+            '"Union types" by Nobody -> 400 Speaker: Speaker ''Nobody'' is not registered.',
+            '"" by Nobody -> 400 Title: The Title field is required.')
+        Expected11 = @(
+            '"Runtime Async" by Ada -> 200 Accepted',
+            '"Union types" by Nobody -> 400 Speaker: Speaker ''Nobody'' is not registered.',
+            '"" by Nobody -> 400 Title: The Title field is required. | Speaker: Speaker ''Nobody'' is not registered.')
+    }
 )
 
 Push-Location $root
@@ -69,9 +91,11 @@ try {
     }
 
     $runtimes = (Invoke-Dotnet -Arguments @('--list-runtimes')).Text
-    foreach ($version in @('10\.0\.\d+', '11\.0\.\d+')) {
-        if ($runtimes -notmatch "(?m)^Microsoft\.NETCore\.App $version ") {
-            throw "Required runtime $version is missing. See README.md."
+    foreach ($framework in @('Microsoft.NETCore.App', 'Microsoft.AspNetCore.App')) {
+        foreach ($version in @('10\.0\.\d+', '11\.0\.\d+')) {
+            if ($runtimes -notmatch "(?m)^$([regex]::Escape($framework)) $version ") {
+                throw "Required runtime $framework $version is missing. See README.md."
+            }
         }
     }
 
@@ -113,9 +137,11 @@ try {
                 Assert-Equal $outputs.net11 ($common + 'ExtendedLayout') "$($example.Folder) net11"
             }
             default {
-                $expected = $example.Expected -join "`n"
-                Assert-Equal $outputs.net10 $expected "$($example.Folder) net10"
-                Assert-Equal $outputs.net11 $expected "$($example.Folder) net11"
+                # Expected applies to both targets; Expected10/Expected11 cover demos whose output differs.
+                $expected10 = $(if ($example.ContainsKey('Expected10')) { $example.Expected10 } else { $example.Expected }) -join "`n"
+                $expected11 = $(if ($example.ContainsKey('Expected11')) { $example.Expected11 } else { $example.Expected }) -join "`n"
+                Assert-Equal $outputs.net10 $expected10 "$($example.Folder) net10"
+                Assert-Equal $outputs.net11 $expected11 "$($example.Folder) net11"
             }
         }
         Write-Host "$($example.Folder): both projects passed."
@@ -151,7 +177,7 @@ try {
         Remove-Item -LiteralPath $temporary -Recurse -Force
     }
 
-    Write-Host 'All 14 projects and both diagnostic experiments passed.'
+    Write-Host "All $($examples.Count * 2) projects and both diagnostic experiments passed."
 }
 finally {
     Pop-Location
