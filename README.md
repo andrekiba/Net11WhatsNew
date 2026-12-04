@@ -1,11 +1,11 @@
 # What's new in .NET 11 and C# 15
 
-Nine independent **before/after console demos** for a meetup. Start with Runtime
-Async, explore C# 15, then see two C# 15/.NET 11 features in ASP.NET Core
-Minimal APIs. Each example contains `net10` (before) and `net11` (after), with
-matching inputs and comparable results. No external services or third-party
-packages are needed: the two ASP.NET Core demos host their API on a loopback
-port and call it from the same process.
+Eleven independent **before/after console demos** for a meetup. Start with
+Runtime Async, explore C# 15, then see four .NET 11 changes in ASP.NET Core.
+Each example contains `net10` (before) and `net11` (after), with matching
+inputs and comparable results. No external services or third-party packages
+are needed: the ASP.NET Core demos host their API on a loopback port and call
+it from the same process.
 
 ## Prerequisites
 
@@ -49,6 +49,8 @@ No blanket `LangVersion=preview` is necessary.
 | 07 | Compiler/runtime interop | [Extended layout support](07-extended-layout-support/net11/README.md) |
 | 08 | ASP.NET Core | [Union types in Minimal APIs](08-minimal-api-union-types/net11/README.md) |
 | 09 | ASP.NET Core | [Async validation in Minimal APIs](09-minimal-api-async-validation/net11/README.md) |
+| 10 | ASP.NET Core | [Short-circuit endpoints with an attribute](10-short-circuit-attribute/net11/README.md) |
+| 11 | ASP.NET Core | [Automatic cross-origin (CSRF) protection](11-csrf-protection/net11/README.md) |
 
 Use the [presenter's guide](docs/demo-guide.md) for the full live-demo sequence.
 
@@ -77,7 +79,7 @@ for the first run. Keep Debug for the Runtime Async stack comparison.
     README.md            Explanation, commands, output, limitations
 ```
 
-The other eight examples follow the same layout; 08 and 09 use the
+The other ten examples follow the same layout; 08 to 11 use the
 `Microsoft.NET.Sdk.Web` SDK. Compare the two `Program.cs`
 files and their project files side by side. Feature-specific configuration stays
 in the project that needs it; there is no shared demo framework hiding the code.
@@ -89,14 +91,14 @@ pwsh -NoProfile -File .\scripts\verify.ps1
 ```
 
 The script checks SDK/runtime prerequisites, builds the solution in Debug with
-warnings treated as errors, and runs all eighteen projects. It checks actual
+warnings treated as errors, and runs all twenty-two projects. It checks actual
 expected outputs, the Runtime Async stack structure, and layout metadata.
 It also removes a switch arm in **temporary copies** of the union and closed
 examples, confirms diagnostic `CS8509`, and deletes those copies. Your source
 files are not modified.
 
 Build/restore once before presenting. There are no external package references
-or external network calls in the programs; demos 08 and 09 only listen on and
+or external network calls in the programs; demos 08 to 11 only listen on and
 call `127.0.0.1` with a free port. The documented `--no-build --no-restore` runs
 use the prepared local artifacts without contacting services. Initial restore
 can still need access to configured NuGet feeds if targeting packs are missing.
@@ -106,7 +108,7 @@ can still need access to configured NuGet feeds if targeting packs are missing.
 | Symptom | Action |
 | --- | --- |
 | SDK not found / incompatible SDK | Install the .NET 11 SDK `11.0.100` or a later `11.0.1xx` patch; check `dotnet --list-sdks` and the `dotnet` executable on your PATH. |
-| Runtime missing when running `net10` | Install a stable .NET 10 runtime (and the ASP.NET Core 10 runtime for demos 08 and 09); do not roll the example forward to .NET 11. |
+| Runtime missing when running `net10` | Install a stable .NET 10 runtime (and the ASP.NET Core 10 runtime for demos 08 to 11); do not roll the example forward to .NET 11. |
 | Editor marks new syntax as invalid, CLI builds succeed | Update the editor/C# tooling to a version that supports C# 15 (for example Visual Studio 18.12 or later), or use the CLI during the demo. |
 | Runtime Async stack looks different | Use Debug and the unchanged project files; compare application methods and builder infrastructure, not exact frame counts or line numbers. |
 | Verification reports `CS8509` in your source | Restore the switch arm removed during the manual experiment before continuing. |
@@ -122,6 +124,7 @@ Feature details are grounded in the
 [C# 15 overview](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15),
 [What's new in .NET 11](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview),
 [.NET 11 runtime notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime),
+[What's new in ASP.NET Core in .NET 11](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11),
 and the [.NET 11.0.0 release notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.0/11.0.0.md).
 The [RC1](https://github.com/dotnet/core/blob/main/release-notes/11.0/preview/rc1/csharp.md)
 and [RC2](https://github.com/dotnet/core/blob/main/release-notes/11.0/preview/rc2/csharp.md)

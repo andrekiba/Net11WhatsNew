@@ -62,4 +62,18 @@
   <Folder Name="/09-minimal-api-async-validation/net11/">
     <Project Path="09-minimal-api-async-validation/net11/AsyncValidationAfter.csproj" />
   </Folder>
+  <Folder Name="/10-short-circuit-attribute/" />
+  <Folder Name="/10-short-circuit-attribute/net10/">
+    <Project Path="10-short-circuit-attribute/net10/ShortCircuitBefore.csproj" />
+  </Folder>
+  <Folder Name="/10-short-circuit-attribute/net11/">
+    <Project Path="10-short-circuit-attribute/net11/ShortCircuitAfter.csproj" />
+  </Folder>
+  <Folder Name="/11-csrf-protection/" />
+  <Folder Name="/11-csrf-protection/net10/">
+    <Project Path="11-csrf-protection/net10/CsrfProtectionBefore.csproj" />
+  </Folder>
+  <Folder Name="/11-csrf-protection/net11/">
+    <Project Path="11-csrf-protection/net11/CsrfProtectionAfter.csproj" />
+  </Folder>
 </Solution>

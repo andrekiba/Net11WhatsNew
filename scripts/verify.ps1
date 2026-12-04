@@ -73,6 +73,28 @@ $examples = @(
             '"Runtime Async" by Ada -> 200 Accepted',
             '"Union types" by Nobody -> 400 Speaker: Speaker ''Nobody'' is not registered.',
             '"" by Nobody -> 400 Title: The Title field is required. | Speaker: Speaker ''Nobody'' is not registered.')
+    },
+    @{
+        Folder = '10-short-circuit-attribute'
+        Expected10 = @(
+            'GET /sessions -> 200 Runtime Async, Union types (middleware ran)',
+            'GET /health -> 200 Healthy (middleware skipped)',
+            'GET /robots.txt -> 200 User-agent: * Disallow: (middleware ran)')
+        Expected11 = @(
+            'GET /sessions -> 200 Runtime Async, Union types (middleware ran)',
+            'GET /health -> 200 Healthy (middleware skipped)',
+            'GET /robots.txt -> 200 User-agent: * Disallow: (middleware skipped)')
+    },
+    @{
+        Folder = '11-csrf-protection'
+        Expected10 = @(
+            'Same-origin form -> 200 Thanks for: Great talk',
+            'Cross-site form -> 400',
+            'Non-browser client -> 400')
+        Expected11 = @(
+            'Same-origin form -> 200 Thanks for: Great talk',
+            'Cross-site form -> 400',
+            'Non-browser client -> 200 Thanks for: Great talk')
     }
 )
 

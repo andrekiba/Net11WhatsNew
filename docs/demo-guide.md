@@ -11,13 +11,13 @@ side by side, then inspect the project files only when configuration matters.
 2. Run `pwsh -NoProfile -File .\scripts\verify.ps1`.
    It builds all projects, checks results, and runs the diagnostic experiments
    on temporary copies without changing your working files.
-3. Open [the index](../README.md) and the nine walkthroughs. Preview the two
+3. Open [the index](../README.md) and the eleven walkthroughs. Preview the two
    Mermaid diagrams in a Markdown viewer that supports them.
 4. Set a readable terminal/editor font. Use the CLI if the editor's language
    service cannot understand C# 15 yet.
 5. Keep Debug artifacts ready; the commands below intentionally skip restore
    and build. The programs require no network or external services; demos 08
-   and 09 only use a loopback port.
+   to 11 only use a loopback port.
 
 Explain the baseline: one pinned .NET 11 SDK compiles both sets. The before
 projects target .NET 10 with C# 14; the after projects target .NET 11 with C# 15.
@@ -188,12 +188,47 @@ dotnet run --project .\09-minimal-api-async-validation\net11 --configuration Deb
 The first two lines match. On the last line, before reports only the missing
 title; after reports the title and the unknown speaker in one response.
 
+## 10 - Short-circuit attribute: skip the pipeline, now for controllers too
+
+Open the [health and robots pair](../10-short-circuit-attribute/net11/README.md).
+Show the middleware that adds `X-Pipeline`, then compare `/health`:
+`.ShortCircuit()` before, `[ShortCircuit]` after. The real gap is
+`RobotsController`, which had no per-controller switch.
+
+```powershell
+dotnet run --project .\10-short-circuit-attribute\net10 --configuration Debug --no-build --no-restore
+dotnet run --project .\10-short-circuit-attribute\net11 --configuration Debug --no-build --no-restore
+```
+
+`/sessions` always runs the middleware and `/health` always skips it. On the
+last line `/robots.txt` switches from `middleware ran` to `middleware skipped`.
+Warn that a short-circuited endpoint skips authorization too: combining it with
+`[Authorize]` throws, and a fallback policy does not apply.
+
+## 11 - CSRF protection: the browser's headers replace the token
+
+Open the [feedback form pair](../11-csrf-protection/net11/README.md).
+Compare the setup: `AddAntiforgery()`, `UseAntiforgery()`, the token endpoint
+and the client's cookie and hidden field all disappear. Say that the client
+sets `Sec-Fetch-Site` and `Origin` by hand to play the browser.
+
+```powershell
+dotnet run --project .\11-csrf-protection\net10 --configuration Debug --no-build --no-restore
+dotnet run --project .\11-csrf-protection\net11 --configuration Debug --no-build --no-restore
+```
+
+Both accept the same-origin form and reject the cross-site one with 400. On the
+last line the non-browser client goes from 400 to 200: CSRF abuses a browser's
+cookies, so a client without browser headers is not the threat. Only endpoints
+that bind form data are checked.
+
 ## Finish and restore the working state
 
 The through-line is clearer intent: runtime-managed async execution, explicit
 domain alternatives, concise construction, better extension syntax, direct
-loop control, explicit interop layout intent, and web APIs whose contracts and
-rules are declared on the types instead of coded in the handler.
+loop control, explicit interop layout intent, web APIs whose contracts and
+rules are declared on the types instead of coded in the handler, and pipeline
+behavior and CSRF defenses that need an attribute or nothing at all.
 
 Ensure both manual switch-arm edits have been undone, then run:
 
